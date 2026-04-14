@@ -82,7 +82,7 @@ export default function Messages() {
                   backgroundColor: "#FDFBF7",
                 }}
                 animate={{ rotate: item.rotation }}
-                whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
+                whileHover={{ scale: 1.02, rotate: 0, zIndex: 10 }}
               >
                 {/* Gold foil border inset */}
                 <div className="absolute inset-[6px] border border-dashed pointer-events-none" style={{ borderColor: `${item.accent}20` }}></div>
@@ -93,7 +93,7 @@ export default function Messages() {
 
                 {/* Content */}
                 <div className="relative z-10 h-full flex flex-col items-center justify-center p-8">
-                  <span className="text-5xl font-serif leading-none mb-3 select-none" style={{ color: `${item.accent}15` }}>"</span>
+                  <span className="text-5xl font-serif leading-none mb-3 select-none" style={{ color: `${item.accent}50` }}>"</span>
                   <div className="h-px w-10 mb-4" style={{ backgroundColor: `${item.accent}40` }}></div>
                   <span className="text-textMain/80 tracking-[0.25em] font-serif uppercase text-sm">{item.author}</span>
                   <div className="h-px w-10 mt-4" style={{ backgroundColor: `${item.accent}40` }}></div>
@@ -144,7 +144,7 @@ export default function Messages() {
                 &times;
               </button>
 
-              <span className="text-8xl font-serif leading-none absolute top-8 left-10 select-none pointer-events-none" style={{ color: `${selectedItem.accent}15` }}>"</span>
+              <span className="text-8xl font-serif leading-none absolute top-8 left-10 select-none pointer-events-none" style={{ color: `${selectedItem.accent}50` }}>"</span>
 
               <p className="text-textMain/85 italic leading-relaxed font-serif text-xl md:text-2xl mb-10 relative z-10 mt-8 px-4">
                 {selectedItem.message}

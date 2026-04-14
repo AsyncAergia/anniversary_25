@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Lightbox from "./Lightbox";
+import { assetPath } from "../utils/assetPath";
 
 const tripGallery = [
   {
@@ -102,21 +103,21 @@ export default function Trips() {
               className="group relative w-[75vw] max-w-[320px] md:max-w-[400px] aspect-[4/5] overflow-hidden bg-textMain shadow-2xl shrink-0 cursor-pointer"
               onClick={() => {
                 const imgIndex = trip.images.indexOf(trip.displayImg);
-                setLightboxState({ isOpen: true, images: trip.images, currentIndex: imgIndex > -1 ? imgIndex : 0 });
+                setLightboxState({ isOpen: true, images: trip.images.map(assetPath), currentIndex: imgIndex > -1 ? imgIndex : 0 });
               }}
             >
               <img
-                src={trip.displayImg}
+                src={assetPath(trip.displayImg)}
                 alt={trip.title}
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-80 group-hover:opacity-40"
               />
 
-              <div className="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black via-black/40 to-transparent">
-                <span className="text-white/90 font-sans text-sm tracking-[0.2em] uppercase mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
+              <div className="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+                <span className="text-white/80 font-sans text-sm tracking-[0.2em] uppercase mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
                   {trip.subtitle} ({trip.images.length})
                 </span>
-                <h3 className="text-3xl md:text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
+                <h3 className="text-3xl md:text-4xl text-white font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75 drop-shadow-lg">{trip.title}</h3>
               </div>
             </div>
           ))}

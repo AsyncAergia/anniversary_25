@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { assetPath } from "../utils/assetPath";
 
 export default function Hero() {
   return (
@@ -9,14 +10,14 @@ export default function Hero() {
         style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")" }}
       ></div>
 
-      {/* Large decorative "25" watermark */}
+      {/* Large decorative "25" watermark — z-[0] so it stays behind all content */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 2, delay: 0.5 }}
-        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden"
       >
-        <span className="text-[30rem] md:text-[45rem] font-serif text-white/[0.02] leading-none select-none">25</span>
+        <span className="text-[20rem] md:text-[30rem] font-serif text-white/[0.03] leading-none select-none">25</span>
       </motion.div>
 
       {/* Decorative gold corners */}
@@ -37,7 +38,7 @@ export default function Hero() {
         >
           <div className="relative p-3 pb-14 bg-white/10 backdrop-blur-sm border border-white/10 shadow-2xl -rotate-2">
             <img 
-              src="/pics/trips/lonavla2024/test.jpeg"
+              src={assetPath("/pics/trips/lonavla2024/test.jpeg")}
               alt="The Couple"
               className="w-full aspect-[4/5] object-cover object-top sepia-[.1]"
             />

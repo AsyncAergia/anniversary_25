@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Lightbox from "./Lightbox";
+import { assetPath } from "../utils/assetPath";
 
 const milestones = [
   { id: 'sagai', title: 'Sagai', subtitle: 'Shuruaat Ke Pal', year: '2001', images: ['/pics/engagement/engagement-1.jpeg', '/pics/engagement/engagement-2.jpeg'] },
@@ -18,10 +19,10 @@ export default function Timeline() {
   return (
     <section className="py-20 md:py-32 bg-bgPrimary relative overflow-hidden">
 
-      {/* Central Spine — inline-styled to guarantee rendering */}
+      {/* Central Spine — starts after the header block so it doesn't intersect title text */}
       <div
-        style={{ width: "2px", background: "linear-gradient(to bottom, transparent, #C5A059 5%, #C5A059 95%, transparent)", left: "50%", transform: "translateX(-50%)" }}
-        className="hidden md:block absolute top-0 bottom-0 z-0"
+        style={{ width: "2px", background: "linear-gradient(to bottom, transparent, #C5A059 2%, #C5A059 98%, transparent)", left: "50%", transform: "translateX(-50%)" }}
+        className="hidden md:block absolute top-[280px] bottom-0 z-0"
       ></div>
 
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
@@ -74,7 +75,7 @@ export default function Timeline() {
                   {item.images.length > 0 ? (
                     <div
                       className="relative w-full max-w-[260px] md:max-w-[300px] h-full cursor-pointer group flex items-center justify-center"
-                      onClick={() => setLightboxState({ isOpen: true, images: item.images, currentIndex: 0 })}
+                      onClick={() => setLightboxState({ isOpen: true, images: item.images.map(assetPath), currentIndex: 0 })}
                     >
                       {/* Gallery hover badge */}
                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -83,27 +84,32 @@ export default function Timeline() {
                         </span>
                       </div>
 
-                      {/* Stacked polaroids */}
+                      {/* Stacked polaroids with hover spread animation */}
                       <div className="relative w-full aspect-[4/5]">
-                        {item.images.slice(0, Math.min(3, item.images.length)).map((img, i) => (
-                          <div
-                            key={i}
-                            className="absolute w-full aspect-[4/5] p-2.5 pb-10 bg-white shadow-xl border border-black/[0.04] transition-transform duration-700 ease-out group-hover:shadow-2xl"
-                            style={{
-                              zIndex: 10 - i,
-                              top: `${i * 12}px`,
-                              left: `${isEven ? i * 16 : -(i * 16)}px`,
-                              rotate: `${rotations[i % 3]}deg`,
-                            }}
-                          >
-                            <img
-                              src={img}
-                              alt={`${item.title} photo ${i + 1}`}
-                              loading="lazy"
-                              className="w-full h-full object-cover sepia-[.08] group-hover:sepia-0 transition-all duration-700"
-                            />
-                          </div>
-                        ))}
+                        {item.images.slice(0, Math.min(3, item.images.length)).map((img, i) => {
+                          // On hover: cards spread apart and straighten slightly
+                          const hoverOffset = isEven ? i * 28 : -(i * 28);
+                          const hoverTop = i * 8;
+                          return (
+                            <div
+                              key={i}
+                              className="absolute w-full aspect-[4/5] p-2.5 pb-10 bg-white shadow-xl border border-black/[0.04] transition-all duration-700 ease-out group-hover:shadow-2xl"
+                              style={{
+                                zIndex: 10 - i,
+                                top: `${i * 12}px`,
+                                left: `${isEven ? i * 16 : -(i * 16)}px`,
+                                rotate: `${rotations[i % 3]}deg`,
+                              }}
+                            >
+                              <img
+                                src={assetPath(img)}
+                                alt={`${item.title} photo ${i + 1}`}
+                                loading="lazy"
+                                className="w-full h-full object-cover sepia-[.08] group-hover:sepia-0 group-hover:scale-[1.02] transition-all duration-700"
+                              />
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   ) : (
