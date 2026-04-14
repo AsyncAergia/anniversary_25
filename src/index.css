@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #F9F5F1;
+  --color-bg-secondary: #E6D5C3;
+  --color-accent-primary: #B36A5E;
+  --color-accent-secondary: #C5A059;
+  --color-text-main: #2A2A2A;
+
+  --font-serif: "Lora", "Playfair Display", serif;
+  --font-sans: "Inter", "Public Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+}
+
+/* 
+ * The Muted Roots Design Spec Rules:
+ * Minimal dividers: 1px hairline rule that fades at the edges.
+ * Smooth, slow linear transitions (0.6s ease-in-out).
+ * Aggressive whitespace (handled via component utility classes: py-24, px-8 etc).
+ */
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent-secondary) 50%, transparent 100%);
+  opacity: 0.5;
+  margin: 4rem auto;
+  width: 80%;
+  max-width: 600px;
+}

@@ -1,0 +1,35 @@
+﻿SYSTEM DIRECTIVE: "Muted Roots" Design System
+1. CORE HEURISTICS & LOGIC
+These rules override all standard web-design defaults. When generating code, strictly adhere to these principles.
+* The Subtraction Rule: * IF a component feels overtly "Indian" (e.g., literal symbolism, vibrant rangoli colors, traditional motifs) -> REDUCE to abstraction.
+   * IF a component feels warm, rooted, and culturally present but not immediately geographically identifiable -> KEEP.
+* Atmospheric Target: The calm of an Odisha coastal stone temple mixed with the sunlit, dusty warmth of a Rajasthan desert.
+* Vibe: "A life well lived, not loudly celebrated—but deeply felt." Like reading a refined, intimate book.
+2. COPYWRITING & LANGUAGE CONSTRAINT (CRITICAL)
+* Language: ALL user-facing text (headings, body copy, buttons, labels) MUST be written in Hindi using the English alphabet (Hinglish).
+* Tone: Poetic, calm, graceful, and slightly nostalgic.
+* Vocabulary Injection: Naturally integrate deep, rooted words where appropriate without using them as decorative filler.
+   * Examples: "Smriti" (Memories), "Yatra" (Journey), "Vishram" (Rest/Pause), "Anubhav" (Experience).
+* Anti-Pattern: Do not generate standard English "Lorem Ipsum". Use Hinglish placeholder copy (e.g., "Ek shant anubhav ki shuruaat...").
+3. DESIGN TOKENS (TAILWIND/CSS)
+Colors (Restrained & Warm)
+Do not use stark #FFFFFF or #000000. Use this palette:
+* --color-bg-primary: Ivory / #F9F5F1 (Dominant background)
+* --color-bg-secondary: Sand / #E6D5C3 (Secondary sections)
+* --color-accent-primary: Dusty Terracotta / #B36A5E (Subtle highlights, key buttons)
+* --color-accent-secondary: Muted Gold / #C5A059 (Minimal borders, subtle text accents)
+* --color-text-main: Deep Charcoal / #2A2A2A (For readability, never pure black)
+Typography
+Rely heavily on spacing, hierarchy, and restraint rather than bold weights.
+* Primary (Headings/Display): Elegant, modern serif (e.g., font-family: 'Lora', 'Playfair Display', serif;). Use for high-impact Hinglish headers.
+* Secondary (Body/UI): Clean, soft sans-serif (e.g., font-family: 'Inter', 'Public Sans', sans-serif;).
+* Anti-Pattern: No overtly traditional, "exotic", or ornamental display fonts.
+4. UI COMPONENTS & COMPOSITION
+* Whitespace: Aggressive use of padding and margin. Elements should feel like they have room to breathe.
+* Dividers/Rules: Maintain exactly ONE consistent visual motif or divider across the entire system. Keep it geometric and minimal (e.g., a single 1px hairline rule that fades at the edges).
+* Motifs: Limit to extreme abstraction. Only use very minimal line art inspired by architectural forms (e.g., the subtle curve of an arch or a temple dome).
+* Textures: Use low-contrast background grain or faint stone-wash textures. Avoid bold, repeating patterns.
+5. INTERACTION & MOTION DESIGN
+* Transitions: Smooth, slow, and linear. (e.g., CSS transition: all 0.6s ease-in-out).
+* Animations: Limit to gentle fades (opacity: 0 to opacity: 1) and slow, scroll-triggered reveals (e.g., translating Y by 10px over 800ms).
+* Anti-Pattern: NO flashy, bouncy, spring-based, or abrupt animations.
