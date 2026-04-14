@@ -7,7 +7,7 @@ export default function Hero() {
       {/* Absolute Fullscreen Image Background */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/pics/trips/lonavla2024/lonavala2024-bride&groom-3.jpeg" 
+          src="/pics/trips/lonavla2024/lonavala2024-bride-and-groom-3.jpeg" 
           alt="Family Hero" 
           className="w-full h-full object-cover object-[center_30%]" 
         />

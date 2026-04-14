@@ -21,9 +21,9 @@ const tripGallery = [
     subtitle: 'Pal Do Pal Ka Saath',
     displayImg: '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
     images: [
-      '/pics/trips/lonavla2024/lonavala2024-bride&groom-1.jpeg',
-      '/pics/trips/lonavla2024/lonavala2024-bride&groom-2.jpeg',
-      '/pics/trips/lonavla2024/lonavala2024-bride&groom-3.jpeg',
+      '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-1.jpeg',
+      '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-2.jpeg',
+      '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-3.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-family-2.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-family-3.jpeg',
