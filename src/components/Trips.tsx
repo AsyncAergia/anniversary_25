@@ -66,17 +66,16 @@ export default function Trips() {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <section className="py-24 md:py-32 bg-bgSecondary overflow-hidden">
+    <section className="py-20 md:py-32 bg-bgSecondary overflow-hidden">
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 px-4">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="h-px w-12 bg-accentPrimary/80"></div>
-              <span className="text-accentPrimary text-sm font-bold tracking-widest uppercase">Yadon Ki Nagari</span>
-            </div>
-            <h2 className="text-5xl md:text-7xl font-serif text-textMain leading-tight">Anubhav</h2>
+        <div className="text-center mb-16 md:mb-20">
+          <div className="flex items-center justify-center gap-6 mb-6">
+            <div className="h-px w-16 bg-accentSecondary/30"></div>
+            <span className="text-accentSecondary text-xs tracking-[0.4em] uppercase font-bold">Yadon Ki Nagari</span>
+            <div className="h-px w-16 bg-accentSecondary/30"></div>
           </div>
-          <p className="text-textMain/70 text-lg mt-8 md:mt-0 font-light max-w-sm">
+          <h2 className="text-5xl md:text-7xl font-serif text-textMain leading-tight mb-4">Anubhav</h2>
+          <p className="text-textMain/50 text-base md:text-lg font-light max-w-md mx-auto">
             Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein.
           </p>
         </div>

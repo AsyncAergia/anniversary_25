@@ -16,121 +16,113 @@ export default function Timeline() {
   const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [] as string[], currentIndex: 0 });
 
   return (
-    <section className="py-24 md:py-48 bg-white relative overflow-hidden">
-      
-      {/* Central Spine guaranteed by absolute inline styling across the whole section wrapper */}
-      <div 
-        style={{ width: "4px", backgroundColor: "#C5A059", left: "50%", transform: "translateX(-50%)" }} 
-        className="hidden md:block absolute top-[15%] bottom-[5%] z-0"
-      ></div>
+    <section className="py-20 md:py-32 bg-bgPrimary relative overflow-hidden">
 
-      {/* Mobile spine left-aligned */}
-      <div 
-        style={{ width: "4px", backgroundColor: "#C5A059", left: "36px", transform: "translateX(-50%)" }} 
-        className="block md:hidden absolute top-[10%] bottom-[5%] z-0"
+      {/* Central Spine — inline-styled to guarantee rendering */}
+      <div
+        style={{ width: "2px", background: "linear-gradient(to bottom, transparent, #C5A059 5%, #C5A059 95%, transparent)", left: "50%", transform: "translateX(-50%)" }}
+        className="hidden md:block absolute top-0 bottom-0 z-0"
       ></div>
 
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="text-center mb-32 md:mb-48 relative bg-white p-8">
-          <h2 className="text-5xl md:text-8xl font-serif text-accentPrimary mb-8">Yatra</h2>
-          <p className="text-textMain/60 text-lg md:text-xl font-light tracking-wide max-w-xl mx-auto">
-            Jeevan ke kuch khas panno se, jahan waqt ne sabse sundar tasveerein kheechi. Sabhi tasveerein dekhne ke liye click karein.
+        {/* Section header */}
+        <div className="text-center mb-20 md:mb-28 relative">
+          <div className="flex items-center justify-center gap-6 mb-6">
+            <div className="h-px w-16 bg-accentSecondary/30"></div>
+            <span className="text-accentSecondary text-xs tracking-[0.4em] uppercase font-bold">Smritiyon Ka Safar</span>
+            <div className="h-px w-16 bg-accentSecondary/30"></div>
+          </div>
+          <h2 className="text-5xl md:text-7xl font-serif text-accentPrimary mb-6">Yatra</h2>
+          <p className="text-textMain/50 text-base md:text-lg font-light tracking-wide max-w-md mx-auto">
+            Sabhi tasveerein dekhne ke liye click karein.
           </p>
         </div>
 
-        <div className="flex flex-col gap-48 md:gap-56 xl:gap-72 relative">
+        {/* Timeline items — reduced gap from gap-48 to gap-28 for tighter composition */}
+        <div className="flex flex-col gap-28 md:gap-36 relative">
           {milestones.map((item, index) => {
             const isEven = index % 2 === 0;
-            const rotations = [-4, 3, -2];
-            
+            const rotations = [-3, 4, -2];
+
             return (
-              <motion.div 
+              <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 60 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                 className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center relative w-full`}
               >
-                
-                {/* Center Node mathematically pinned to exact center space */}
-                <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-20">
-                  <div style={{ width: "12px", height: "12px", backgroundColor: "#C5A059", border: "3px solid white" }} className="rounded-full shadow-md"></div>
-                </div>
 
-                {/* Mobile version of center node */}
-                <div className="flex md:hidden absolute left-[36px] top-10 items-center justify-center pointer-events-none z-20 transform -translate-x-1/2">
-                   <div style={{ width: "12px", height: "12px", backgroundColor: "#C5A059", border: "3px solid white" }} className="rounded-full shadow-md"></div>
+                {/* Center Node */}
+                <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-20">
+                  <div className="w-3 h-3 rounded-full bg-accentSecondary ring-4 ring-bgPrimary shadow-sm"></div>
                 </div>
 
                 {/* Text Block */}
-                <div className={`w-full md:w-1/2 flex flex-col ${isEven ? 'md:items-end md:pr-24 md:text-right' : 'md:items-start md:pl-24 md:text-left'} items-center justify-center text-center mb-24 md:mb-0 relative z-20`}>
-                  
-                  {/* Fixed flex line pointing towards spine mapping */}
-                  <div className={`flex items-center gap-4 mb-4 opacity-80 justify-center w-full ${isEven ? 'md:justify-end md:flex-row' : 'md:justify-start md:flex-row-reverse'}`}>
-                    <span className="text-accentSecondary text-sm tracking-[0.2em] uppercase font-bold">{item.year}</span>
-                    <div className="h-[2px] w-12 bg-accentSecondary/50 md:block hidden"></div>
+                <div className={`w-full md:w-1/2 flex flex-col ${isEven ? 'md:items-end md:pr-20 md:text-right' : 'md:items-start md:pl-20 md:text-left'} items-center justify-center text-center mb-12 md:mb-0 relative z-20`}>
+                  <div className={`flex items-center gap-3 mb-3 ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+                    <span className="text-accentSecondary text-xs tracking-[0.25em] uppercase font-bold">{item.year}</span>
+                    <div className="h-[1.5px] w-10 bg-accentSecondary/40 hidden md:block"></div>
                   </div>
-
-                  <h3 className="text-5xl md:text-6xl text-textMain font-serif leading-tight mb-6 bg-white/50 px-4 md:px-0 py-2 inline-block shadow-sm md:shadow-none">{item.title}</h3>
-                  <span className="text-textMain/70 tracking-[0.2em] text-sm md:text-base uppercase max-w-[280px] leading-relaxed font-light">{item.subtitle}</span>
+                  <h3 className="text-4xl md:text-5xl text-textMain font-serif leading-tight mb-3">{item.title}</h3>
+                  <span className="text-textMain/50 tracking-[0.2em] text-xs md:text-sm uppercase max-w-[260px] leading-relaxed font-light">{item.subtitle}</span>
                 </div>
 
-                {/* Overlapping Scattered Images Cluster */}
-                <div className={`w-full md:w-1/2 relative flex justify-center ${isEven ? 'md:justify-start md:pl-20' : 'md:justify-end md:pr-20'} h-[350px] md:h-[450px]`}>
+                {/* Photo Stack */}
+                <div className={`w-full md:w-1/2 relative flex justify-center ${isEven ? 'md:justify-start md:pl-20' : 'md:justify-end md:pr-20'} h-[320px] md:h-[400px]`}>
                   {item.images.length > 0 ? (
-                    <div 
-                      className="relative w-full max-w-[280px] md:max-w-[340px] h-full cursor-pointer group flex items-center justify-center"
+                    <div
+                      className="relative w-full max-w-[260px] md:max-w-[300px] h-full cursor-pointer group flex items-center justify-center"
                       onClick={() => setLightboxState({ isOpen: true, images: item.images, currentIndex: 0 })}
                     >
-                      {/* View Gallery Badge */}
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <span className="bg-textMain/90 backdrop-blur-md text-bgPrimary text-xs font-bold tracking-widest px-6 py-3 rounded-full uppercase shadow-2xl hover:scale-105 transition-transform">
-                          Open Gallery ({item.images.length})
+                      {/* Gallery hover badge */}
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span className="bg-textMain/85 backdrop-blur-md text-bgPrimary text-[10px] font-bold tracking-[0.2em] px-5 py-2.5 rounded-full uppercase shadow-2xl">
+                          {item.images.length} Photos
                         </span>
                       </div>
-                      
-                      {/* Stacked Real Images properly aligned to center of this box */}
+
+                      {/* Stacked polaroids */}
                       <div className="relative w-full aspect-[4/5]">
-                        {item.images.slice(0, 3).map((img, i) => (
-                          <div 
-                            key={i} 
-                            className="absolute w-full aspect-[4/5] p-3 pb-12 bg-white shadow-2xl border border-black/5 transition-transform duration-700 ease-out group-hover:scale-105"
+                        {item.images.slice(0, Math.min(3, item.images.length)).map((img, i) => (
+                          <div
+                            key={i}
+                            className="absolute w-full aspect-[4/5] p-2.5 pb-10 bg-white shadow-xl border border-black/[0.04] transition-transform duration-700 ease-out group-hover:shadow-2xl"
                             style={{
                               zIndex: 10 - i,
-                              top: `${i * 15}px`,
-                              left: `${isEven ? i * 20 : -(i * 20)}px`,
-                              rotate: `${rotations[i % 3]}deg`
+                              top: `${i * 12}px`,
+                              left: `${isEven ? i * 16 : -(i * 16)}px`,
+                              rotate: `${rotations[i % 3]}deg`,
                             }}
                           >
-                            <img 
-                              src={img} 
-                              alt={`${item.title} photo ${i}`} 
+                            <img
+                              src={img}
+                              alt={`${item.title} photo ${i + 1}`}
                               loading="lazy"
-                              className="w-full h-full object-cover sepia-[.1]" 
+                              className="w-full h-full object-cover sepia-[.08] group-hover:sepia-0 transition-all duration-700"
                             />
                           </div>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    // 25th Anniversary Placeholder
-                    <div className="relative w-full max-w-[280px] md:max-w-[340px] aspect-[4/5] flex flex-col items-center justify-center border border-accentSecondary/50 bg-bgPrimary rotate-[2deg] shadow-lg p-4">
-                      <div className="w-full h-full border border-dashed border-accentSecondary/40 flex flex-col items-center justify-center bg-white/50">
-                        <span className="text-accentSecondary text-6xl font-serif block mb-4">25</span>
-                        <span className="text-accentSecondary/80 font-sans tracking-widest uppercase text-xs text-center px-4">Saalgirah ke intazaar mein...</span>
+                    <div className="relative w-full max-w-[260px] md:max-w-[300px] aspect-[4/5] flex flex-col items-center justify-center p-3 pb-10 bg-white shadow-lg border border-black/[0.04] rotate-[2deg]">
+                      <div className="w-full h-full border border-dashed border-accentSecondary/30 flex flex-col items-center justify-center">
+                        <span className="text-accentSecondary text-5xl font-serif block mb-3">25</span>
+                        <span className="text-accentSecondary/60 font-sans tracking-[0.2em] uppercase text-[10px] text-center px-4">Saalgirah ke intazaar mein...</span>
                       </div>
                     </div>
                   )}
                 </div>
 
               </motion.div>
-            )
+            );
           })}
         </div>
       </div>
 
-      <Lightbox 
+      <Lightbox
         isOpen={lightboxState.isOpen}
         images={lightboxState.images}
         currentIndex={lightboxState.currentIndex}
