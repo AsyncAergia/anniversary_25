@@ -7,8 +7,8 @@
   --color-accent-secondary: #C5A059;
   --color-text-main: #2A2A2A;
 
-  --font-serif: "Lora", "Playfair Display", serif;
-  --font-sans: "Inter", "Public Sans", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
 }
 
 @layer base {

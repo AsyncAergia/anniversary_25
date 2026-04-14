@@ -8,7 +8,6 @@ const tripGallery = [
     title: 'Thailand', 
     subtitle: 'Nayi Dishayein',
     displayImg: '/pics/trips/thailand2019/thailand2019-2.jpeg',
-    sizeClass: 'col-span-12 md:col-span-8 row-span-2 aspect-[4/3] md:aspect-auto',
     images: [
       '/pics/trips/thailand2019/thailand2019-1.jpeg',
       '/pics/trips/thailand2019/thailand2019-2.jpeg',
@@ -24,7 +23,6 @@ const tripGallery = [
     title: 'Lonavla', 
     subtitle: 'Pal Do Pal Ka Saath',
     displayImg: '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
-    sizeClass: 'col-span-12 md:col-span-4 row-span-1 aspect-square',
     images: [
       '/pics/trips/lonavla2024/lonavala2024-bride&groom-1.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-bride&groom-2.jpeg',
@@ -39,7 +37,6 @@ const tripGallery = [
     title: 'Nashik', 
     subtitle: 'Shanti Ka Abhas',
     displayImg: '/pics/trips/nashik2022/nashik2022-1.jpeg',
-    sizeClass: 'col-span-12 md:col-span-4 row-span-1 aspect-square md:aspect-[4/5]',
     images: [
       '/pics/trips/nashik2022/nashik2022-1.jpeg',
       '/pics/trips/nashik2022/nashik2022-2.jpeg'
@@ -50,7 +47,6 @@ const tripGallery = [
     title: 'Samudra Khitij', 
     subtitle: 'Waqt Ki Lehrein',
     displayImg: '/pics/trips/thailand2019/thailand2019-14.jpeg',
-    sizeClass: 'col-span-12 md:col-span-8 row-span-1 aspect-[16/9]',
     images: [
       '/pics/trips/thailand2019/thailand2019-8.jpeg',
       '/pics/trips/thailand2019/thailand2019-9.jpeg',
@@ -69,7 +65,7 @@ export default function Trips() {
   const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [] as string[], currentIndex: 0 });
 
   return (
-    <section className="py-24 md:py-32 bg-bgSecondary">
+    <section className="py-24 md:py-32 bg-bgSecondary overflow-hidden">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 px-4">
           <div className="max-w-2xl">
@@ -79,21 +75,23 @@ export default function Trips() {
             </div>
             <h2 className="text-5xl md:text-7xl font-serif text-textMain leading-tight">Anubhav</h2>
           </div>
-          <p className="text-textMain/70 text-lg mt-8 md:mt-0 md:max-w-xs font-light">
-             Sabhi anubhav dekhne ke liye tasveeron par click karein.
+          <p className="text-textMain/70 text-lg mt-8 md:mt-0 font-light max-w-sm">
+             Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein aur scroll karein.
           </p>
         </div>
+      </div>
 
-        {/* Dynamic Masonry-like Staggered Box Grid */}
-        <div className="grid grid-cols-12 auto-rows-[minmax(250px,auto)] md:auto-rows-[350px] gap-4 md:gap-6">
+      {/* Horizontal Swiping Gallery replacing the broken masonry overlap */}
+      <div className="w-full pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))] overflow-x-auto pb-12 snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing">
+        <div className="flex gap-8 w-max pr-12">
           {tripGallery.map((trip, idx) => (
             <motion.div 
               key={trip.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px -100px" }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
-              className={`group relative overflow-hidden rounded-md bg-textMain shadow-md cursor-pointer ${trip.sizeClass}`}
+              className="group relative w-[80vw] max-w-[450px] aspect-[4/5] overflow-hidden bg-textMain shadow-2xl shrink-0 snap-center cursor-pointer"
               onClick={() => {
                 const imgIndex = trip.images.indexOf(trip.displayImg);
                 setLightboxState({ isOpen: true, images: trip.images, currentIndex: imgIndex > -1 ? imgIndex : 0 });
@@ -103,14 +101,14 @@ export default function Trips() {
                 src={trip.displayImg} 
                 alt={trip.title} 
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 opacity-90 group-hover:opacity-50"
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-80 group-hover:opacity-40"
               />
               
               <div className="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black via-black/40 to-transparent">
-                <span className="text-white/90 font-sans text-xs md:text-sm tracking-[0.2em] uppercase mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
+                <span className="text-white/90 font-sans text-sm tracking-[0.2em] uppercase mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
                   {trip.subtitle} ({trip.images.length})
                 </span>
-                <h3 className="text-3xl md:text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
+                <h3 className="text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
               </div>
             </motion.div>
           ))}
