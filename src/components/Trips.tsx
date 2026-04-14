@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Lightbox from "./Lightbox";
 
 const tripGallery = [
-  { 
-    id: 'thai-1', 
-    title: 'Thailand', 
+  {
+    id: 'thai-1',
+    title: 'Thailand',
     subtitle: 'Nayi Dishayein',
     displayImg: '/pics/trips/thailand2019/thailand2019-2.jpeg',
     images: [
@@ -18,9 +18,9 @@ const tripGallery = [
       '/pics/trips/thailand2019/thailand2019-7.jpeg',
     ]
   },
-  { 
-    id: 'lon-1', 
-    title: 'Lonavla', 
+  {
+    id: 'lon-1',
+    title: 'Lonavla',
     subtitle: 'Pal Do Pal Ka Saath',
     displayImg: '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
     images: [
@@ -32,9 +32,9 @@ const tripGallery = [
       '/pics/trips/lonavla2024/lonavala2024-family-3.jpeg',
     ]
   },
-  { 
-    id: 'nashik-1', 
-    title: 'Nashik', 
+  {
+    id: 'nashik-1',
+    title: 'Nashik',
     subtitle: 'Shanti Ka Abhas',
     displayImg: '/pics/trips/nashik2022/nashik2022-1.jpeg',
     images: [
@@ -42,9 +42,9 @@ const tripGallery = [
       '/pics/trips/nashik2022/nashik2022-2.jpeg'
     ]
   },
-  { 
-    id: 'thai-2', 
-    title: 'Samudra Khitij', 
+  {
+    id: 'thai-2',
+    title: 'Samudra Khitij',
     subtitle: 'Waqt Ki Lehrein',
     displayImg: '/pics/trips/thailand2019/thailand2019-14.jpeg',
     images: [
@@ -80,19 +80,19 @@ export default function Trips() {
             <h2 className="text-5xl md:text-7xl font-serif text-textMain leading-tight">Anubhav</h2>
           </div>
           <p className="text-textMain/70 text-lg mt-8 md:mt-0 font-light max-w-sm">
-             Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein.
+            Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein.
           </p>
         </div>
       </div>
 
       {/* Infinite Automatic Marquee */}
       <div className="flex w-full overflow-hidden relative">
-        <motion.div 
+        <motion.div
           className="flex gap-6 md:gap-12 w-max px-6"
           animate={{ x: isHovered ? "0%" : "-33.33%" }} // the 3 arrays width total is 100%, we animate across to the 2nd array
           initial={{ x: "0%" }}
-          transition={{ 
-            ease: "linear", 
+          transition={{
+            ease: "linear",
             duration: isHovered ? 200 : 40, // dramatically slow down on hover to seem like a pause but not jerky
             repeat: Infinity,
             bounce: 0
@@ -101,7 +101,7 @@ export default function Trips() {
           onHoverEnd={() => setIsHovered(false)}
         >
           {carouselItems.map((trip, idx) => (
-            <div 
+            <div
               key={`${trip.id}-${idx}`}
               className="group relative w-[75vw] max-w-[320px] md:max-w-[400px] aspect-[4/5] overflow-hidden bg-textMain shadow-2xl shrink-0 cursor-pointer"
               onClick={() => {
@@ -109,13 +109,13 @@ export default function Trips() {
                 setLightboxState({ isOpen: true, images: trip.images, currentIndex: imgIndex > -1 ? imgIndex : 0 });
               }}
             >
-              <img 
-                src={trip.displayImg} 
-                alt={trip.title} 
+              <img
+                src={trip.displayImg}
+                alt={trip.title}
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-80 group-hover:opacity-40"
               />
-              
+
               <div className="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black via-black/40 to-transparent">
                 <span className="text-white/90 font-sans text-sm tracking-[0.2em] uppercase mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
                   {trip.subtitle} ({trip.images.length})
@@ -127,7 +127,7 @@ export default function Trips() {
         </motion.div>
       </div>
 
-      <Lightbox 
+      <Lightbox
         isOpen={lightboxState.isOpen}
         images={lightboxState.images}
         currentIndex={lightboxState.currentIndex}
