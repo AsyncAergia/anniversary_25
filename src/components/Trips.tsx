@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Lightbox from "./Lightbox";
 
 const tripGallery = [
@@ -61,12 +61,16 @@ const tripGallery = [
   }
 ];
 
+// Duplicate the array twice for an infinite loop effect
+const carouselItems = [...tripGallery, ...tripGallery, ...tripGallery];
+
 export default function Trips() {
   const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [] as string[], currentIndex: 0 });
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <section className="py-24 md:py-32 bg-bgSecondary overflow-hidden">
-      <div className="container mx-auto px-6 max-w-7xl">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 px-4">
           <div className="max-w-2xl">
             <div className="flex items-center gap-4 mb-4">
@@ -76,22 +80,30 @@ export default function Trips() {
             <h2 className="text-5xl md:text-7xl font-serif text-textMain leading-tight">Anubhav</h2>
           </div>
           <p className="text-textMain/70 text-lg mt-8 md:mt-0 font-light max-w-sm">
-             Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein aur scroll karein.
+             Har safar ek nayi kahani. Sabhi anubhav dekhne ke liye click karein.
           </p>
         </div>
       </div>
 
-      {/* Horizontal Swiping Gallery replacing the broken masonry overlap */}
-      <div className="w-full pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))] overflow-x-auto pb-12 snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing">
-        <div className="flex gap-8 w-max pr-12">
-          {tripGallery.map((trip, idx) => (
-            <motion.div 
-              key={trip.id}
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px -100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
-              className="group relative w-[80vw] max-w-[450px] aspect-[4/5] overflow-hidden bg-textMain shadow-2xl shrink-0 snap-center cursor-pointer"
+      {/* Infinite Automatic Marquee */}
+      <div className="flex w-full overflow-hidden relative">
+        <motion.div 
+          className="flex gap-6 md:gap-12 w-max px-6"
+          animate={{ x: isHovered ? "0%" : "-33.33%" }} // the 3 arrays width total is 100%, we animate across to the 2nd array
+          initial={{ x: "0%" }}
+          transition={{ 
+            ease: "linear", 
+            duration: isHovered ? 200 : 40, // dramatically slow down on hover to seem like a pause but not jerky
+            repeat: Infinity,
+            bounce: 0
+          }}
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
+        >
+          {carouselItems.map((trip, idx) => (
+            <div 
+              key={`${trip.id}-${idx}`}
+              className="group relative w-[75vw] max-w-[320px] md:max-w-[400px] aspect-[4/5] overflow-hidden bg-textMain shadow-2xl shrink-0 cursor-pointer"
               onClick={() => {
                 const imgIndex = trip.images.indexOf(trip.displayImg);
                 setLightboxState({ isOpen: true, images: trip.images, currentIndex: imgIndex > -1 ? imgIndex : 0 });
@@ -108,11 +120,11 @@ export default function Trips() {
                 <span className="text-white/90 font-sans text-sm tracking-[0.2em] uppercase mb-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
                   {trip.subtitle} ({trip.images.length})
                 </span>
-                <h3 className="text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
+                <h3 className="text-3xl md:text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <Lightbox 

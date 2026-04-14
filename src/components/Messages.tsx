@@ -24,7 +24,6 @@ const sandeshList = [
 
 export default function Messages() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
   const selectedItem = sandeshList.find(x => x.id === selectedId);
 
   return (
@@ -49,15 +48,18 @@ export default function Messages() {
               onClick={() => setSelectedId(item.id)}
             >
                <motion.div 
-                 className="w-72 h-44 bg-[#F2EFE9] border border-black/5 shadow-md flex items-center justify-center p-6 relative"
+                 className="w-72 h-44 bg-white border border-black/10 shadow-lg flex flex-col items-center justify-center p-6 relative overflow-hidden"
                  animate={{ rotate: item.rotation }}
-                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 10, shadow: "0px 20px 25px -5px rgba(0,0,0,0.1)" }}
+                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 10, boxShadow: "0px 20px 25px -5px rgba(0,0,0,0.1)" }}
                >
-                 {/* Red Wax Seal aesthetic detail */}
-                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-accentPrimary/80 rounded-full flex items-center justify-center shadow-inner opacity-80 mix-blend-multiply"></div>
-                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 border border-bgPrimary/50 rounded-full flex items-center justify-center -rotate-12"></div>
+                 {/* Elegant quote aesthetic replacing the weird circle */}
+                 <span className="text-6xl text-accentSecondary/10 font-serif absolute -top-2 left-4 select-none">"</span>
                  
-                 <span className="text-textMain/60 tracking-[0.2em] uppercase text-xs mt-16">{item.author}</span>
+                 <div className="h-px w-12 bg-accentSecondary/30 mb-4 mt-4"></div>
+                 <span className="text-textMain/80 tracking-[0.2em] font-serif uppercase text-sm">{item.author}</span>
+                 <div className="h-px w-12 bg-accentSecondary/30 mt-4"></div>
+                 
+                 <span className="text-[10px] uppercase tracking-widest text-textMain/40 mt-8 group-hover:text-accentSecondary transition-colors">Click to read</span>
                </motion.div>
             </motion.div>
           ))}
@@ -67,24 +69,24 @@ export default function Messages() {
       {/* Expanded Letter Modal */}
       <AnimatePresence>
         {selectedId && selectedItem && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-textMain/20 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm">
             {/* Click backdrop to exit */}
-            <div className="absolute inset-0" onClick={() => setSelectedId(null)}></div>
+            <div className="absolute inset-0 cursor-pointer" onClick={() => setSelectedId(null)}></div>
 
             <motion.div 
               layoutId={`envelope-${selectedItem.id}`}
-              className="bg-[#FDFBF9] w-full max-w-2xl p-10 md:p-20 shadow-2xl relative z-10 flex flex-col items-center text-center border border-black/5"
+              className="bg-white w-full max-w-2xl p-10 md:p-20 shadow-2xl relative z-10 flex flex-col items-center text-center border border-black/5"
             >
               <button 
-                className="absolute top-6 right-6 text-textMain/40 hover:text-textMain text-3xl font-light transition-colors"
+                className="absolute top-6 right-6 text-textMain/40 hover:text-textMain text-4xl font-light transition-colors"
                 onClick={() => setSelectedId(null)}
               >
                 &times;
               </button>
               
-              <span className="text-8xl font-serif text-accentSecondary/20 leading-none absolute top-10 left-10 select-none pointer-events-none">"</span>
+              <span className="text-8xl font-serif text-accentSecondary/20 leading-none absolute top-6 left-6 select-none pointer-events-none">"</span>
               
-              <p className="text-textMain/80 italic leading-relaxed font-serif text-2xl md:text-3xl mb-12 relative z-10 mt-8">
+              <p className="text-textMain/90 italic leading-relaxed font-serif text-2xl md:text-3xl mb-12 relative z-10 mt-8 px-4">
                 {selectedItem.message}
               </p>
               
@@ -96,11 +98,6 @@ export default function Messages() {
           </div>
         )}
       </AnimatePresence>
-      
-      <footer className="text-center mt-48 pb-16 opacity-50 relative z-10 flex flex-col items-center">
-        <div className="w-px h-24 bg-gradient-to-b from-textMain/20 to-transparent mb-8"></div>
-        <p className="text-xs tracking-[0.3em] uppercase font-bold text-textMain font-sans">Saalgirah 2026</p>
-      </footer>
     </section>
   );
 }
