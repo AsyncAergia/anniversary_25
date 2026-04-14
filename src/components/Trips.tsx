@@ -8,6 +8,7 @@ const tripGallery = [
     title: 'Thailand', 
     subtitle: 'Nayi Dishayein',
     displayImg: '/pics/trips/thailand2019/thailand2019-2.jpeg',
+    sizeClass: 'col-span-12 md:col-span-8 row-span-2 aspect-[4/3] md:aspect-auto',
     images: [
       '/pics/trips/thailand2019/thailand2019-1.jpeg',
       '/pics/trips/thailand2019/thailand2019-2.jpeg',
@@ -23,6 +24,7 @@ const tripGallery = [
     title: 'Lonavla', 
     subtitle: 'Pal Do Pal Ka Saath',
     displayImg: '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
+    sizeClass: 'col-span-12 md:col-span-4 row-span-1 aspect-square',
     images: [
       '/pics/trips/lonavla2024/lonavala2024-bride&groom-1.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-bride&groom-2.jpeg',
@@ -37,6 +39,7 @@ const tripGallery = [
     title: 'Nashik', 
     subtitle: 'Shanti Ka Abhas',
     displayImg: '/pics/trips/nashik2022/nashik2022-1.jpeg',
+    sizeClass: 'col-span-12 md:col-span-4 row-span-1 aspect-square md:aspect-[4/5]',
     images: [
       '/pics/trips/nashik2022/nashik2022-1.jpeg',
       '/pics/trips/nashik2022/nashik2022-2.jpeg'
@@ -47,6 +50,7 @@ const tripGallery = [
     title: 'Samudra Khitij', 
     subtitle: 'Waqt Ki Lehrein',
     displayImg: '/pics/trips/thailand2019/thailand2019-14.jpeg',
+    sizeClass: 'col-span-12 md:col-span-8 row-span-1 aspect-[16/9]',
     images: [
       '/pics/trips/thailand2019/thailand2019-8.jpeg',
       '/pics/trips/thailand2019/thailand2019-9.jpeg',
@@ -80,35 +84,33 @@ export default function Trips() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Dynamic Masonry-like Staggered Box Grid */}
+        <div className="grid grid-cols-12 auto-rows-[minmax(250px,auto)] md:auto-rows-[350px] gap-4 md:gap-6">
           {tripGallery.map((trip, idx) => (
             <motion.div 
               key={trip.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: (idx % 3) * 0.1 }}
-              className="group relative overflow-hidden rounded-sm bg-white shadow-md p-4 pb-12 cursor-pointer"
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
+              className={`group relative overflow-hidden rounded-md bg-textMain shadow-md cursor-pointer ${trip.sizeClass}`}
               onClick={() => {
                 const imgIndex = trip.images.indexOf(trip.displayImg);
                 setLightboxState({ isOpen: true, images: trip.images, currentIndex: imgIndex > -1 ? imgIndex : 0 });
               }}
             >
-              <div className="w-full aspect-[4/5] relative overflow-hidden">
-                <img 
-                  src={trip.displayImg} 
-                  alt={trip.title} 
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-all duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                />
-                
-                {/* 100% visible solid Dark overlay gradient */}
-                <div className="absolute inset-0 p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black/90 via-black/50 to-black/10">
-                  <span className="text-white/90 font-sans text-xs tracking-[0.2em] uppercase mb-1 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-700">
-                    {trip.subtitle} ({trip.images.length})
-                  </span>
-                  <h3 className="text-2xl text-bgPrimary font-serif transform translate-y-2 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
-                </div>
+              <img 
+                src={trip.displayImg} 
+                alt={trip.title} 
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 opacity-90 group-hover:opacity-50"
+              />
+              
+              <div className="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-black via-black/40 to-transparent">
+                <span className="text-white/90 font-sans text-xs md:text-sm tracking-[0.2em] uppercase mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
+                  {trip.subtitle} ({trip.images.length})
+                </span>
+                <h3 className="text-3xl md:text-4xl text-bgPrimary font-serif transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 delay-75">{trip.title}</h3>
               </div>
             </motion.div>
           ))}
