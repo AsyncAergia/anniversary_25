@@ -73,8 +73,8 @@ export default function Timeline() {
           </p>
         </div>
 
-        {/* Central Golden Spine */}
-        <div className="absolute left-[24px] md:left-1/2 top-48 bottom-0 w-px bg-gradient-to-b from-transparent via-accentSecondary/40 to-transparent md:-translate-x-1/2"></div>
+        {/* Central Golden Spine with high opacity so it is visible! */}
+        <div className="absolute left-[36px] md:left-1/2 top-48 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-accentSecondary to-transparent md:-translate-x-1/2 opacity-70 z-0"></div>
 
         <div className="flex flex-col gap-32 md:gap-40 xl:gap-56 relative -left-3 md:left-0">
           {milestones.map((item, index) => {
@@ -99,7 +99,7 @@ export default function Timeline() {
                 </div>
 
                 {/* Center Node on Spine */}
-                <div className="absolute left-[24px] md:left-1/2 top-10 md:top-1/2 -translate-y-1/2 -translate-x-[5px] md:-translate-x-1/2 w-[11px] h-[11px] rounded-full bg-bgPrimary border-2 border-accentPrimary shadow-[0_0_0_4px_var(--color-bg-primary)] z-20"></div>
+                <div className="absolute left-[36px] md:left-1/2 top-10 md:top-1/2 -translate-y-1/2 -translate-x-[5px] md:-translate-x-1/2 w-4 h-4 rounded-full bg-bgPrimary border-[3px] border-accentPrimary shadow-md z-20"></div>
 
                 {/* Images Cluster */}
                 <div className={`w-full mt-10 md:mt-0 md:w-1/2 p-6 md:p-12 relative flex justify-center ${isEven ? 'md:justify-start' : 'md:justify-end'}`}>
