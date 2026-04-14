@@ -43,7 +43,7 @@ export default function Messages() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+              transition={{ layout: { duration: 0.25, ease: "easeOut" }, duration: 0.8, ease: "easeOut" }}
               className="cursor-pointer group relative"
               onClick={() => setSelectedId(item.id)}
             >
@@ -67,14 +67,21 @@ export default function Messages() {
       </div>
 
       {/* Expanded Letter Modal */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {selectedId && selectedItem && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm">
+          <motion.div 
+            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+          >
             {/* Click backdrop to exit */}
             <div className="absolute inset-0 cursor-pointer" onClick={() => setSelectedId(null)}></div>
 
             <motion.div 
               layoutId={`envelope-${selectedItem.id}`}
+              transition={{ layout: { duration: 0.25, ease: "easeOut" } }}
               className="bg-white w-full max-w-2xl p-10 md:p-20 shadow-2xl relative z-10 flex flex-col items-center text-center border border-black/5"
             >
               <button 
@@ -95,7 +102,7 @@ export default function Messages() {
                 <h3 className="text-sm text-textMain tracking-[0.2em] font-bold uppercase">{selectedItem.author}</h3>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>

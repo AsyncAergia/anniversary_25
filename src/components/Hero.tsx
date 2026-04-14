@@ -7,7 +7,7 @@ export default function Hero() {
       {/* Absolute Fullscreen Image Background */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/pics/family-pic-1.jpeg" 
+          src="/pics/trips/lonavla2024/lonavala2024-bride&groom-3.jpeg" 
           alt="Family Hero" 
           className="w-full h-full object-cover object-[center_30%]" 
         />
@@ -23,7 +23,7 @@ export default function Hero() {
         transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         className="relative z-10 flex flex-col items-center text-center px-6 w-full max-w-4xl"
       >
-        <span className="text-accentSecondary text-sm md:text-base tracking-[0.4em] uppercase font-bold mb-6 drop-shadow-md">
+        <span className="text-white/90 text-sm md:text-base tracking-[0.4em] uppercase font-bold mb-6 drop-shadow-lg">
           Pachees Varsh Ki
         </span>
         <h1 className="text-7xl md:text-[8rem] lg:text-[10rem] font-serif text-white leading-none drop-shadow-2xl">

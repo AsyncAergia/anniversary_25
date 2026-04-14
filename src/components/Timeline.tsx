@@ -6,8 +6,8 @@ const milestones = [
   { id: 'sagai', title: 'Sagai', subtitle: 'Shuruaat Ke Pal', year: '2001', images: ['/pics/engagement/engagement-1.jpeg', '/pics/engagement/engagement-2.jpeg'] },
   { id: 'haldi', title: 'Haldi', subtitle: 'Rang Aur Umang', year: '2001', images: ['/pics/haldi/haldi-bride.jpeg', '/pics/haldi/haldi-groom.jpeg'] },
   { id: 'sangeet', title: 'Sangeet', subtitle: 'Suro Ki Dhara', year: '2001', images: ['/pics/sangeet/sangeet-bride&groom.jpeg', '/pics/sangeet/sangeet-bride.jpeg', '/pics/sangeet/sangeet-groom.jpeg'] },
-  { id: 'vivah', title: 'Vivah', subtitle: 'Saat Phero Ka Bandhan', year: '2001', images: ['/pics/marriage/marriage-1.jpeg', '/pics/marriage/marriage-2.jpeg', '/pics/marriage/marriage-3.jpeg', '/pics/marriage/marriage-4.jpeg', '/pics/marriage/marriage-5.jpeg', '/pics/marriage/marriage-6.jpeg'] },
-  { id: 'madhumas', title: 'Madhumas', subtitle: 'Pyar Ka Safar', year: '2001', images: ['/pics/honeymoon/honeymoon-1.jpeg', '/pics/honeymoon/honeymoon-2.jpeg', '/pics/honeymoon/honeymoon-3.jpeg', '/pics/honeymoon/honeymoon-4.jpeg', '/pics/honeymoon/marriage-night-1.jpeg'] },
+  { id: 'vivah', title: 'Vivah', subtitle: 'Saat Phero Ka Bandhan', year: '2001', images: ['/pics/marriage/marriage-2.jpeg', '/pics/marriage/marriage-1.jpeg', '/pics/marriage/marriage-3.jpeg', '/pics/marriage/marriage-4.jpeg', '/pics/marriage/marriage-5.jpeg', '/pics/marriage/marriage-6.jpeg'] },
+  { id: 'madhumas', title: 'Madhumas', subtitle: 'Pyar Ka Safar', year: '2001', images: ['/pics/honeymoon/marriage-night-3.jpeg', '/pics/honeymoon/honeymoon-1.jpeg', '/pics/honeymoon/honeymoon-2.jpeg', '/pics/honeymoon/honeymoon-3.jpeg', '/pics/honeymoon/honeymoon-4.jpeg', '/pics/honeymoon/marriage-night-1.jpeg', '/pics/honeymoon/marriage-night-2.jpeg'] },
   { id: 'anniversary2019', title: 'Khas Saalgirah', subtitle: 'Waqt Ki Yaadein', year: '2019', images: ['/pics/anniversary/anniversary2019-1.jpeg.jpeg', '/pics/anniversary/anniversary2019-2.jpeg', '/pics/anniversary/anniversary2019-3.jpeg'] },
   { id: '25th_anniversary', title: 'Pachisvi Saalgirah', subtitle: 'Aaj Se Nayi Shuruaat', year: '2026', images: [] }
 ];

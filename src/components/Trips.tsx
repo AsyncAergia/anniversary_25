@@ -11,10 +11,7 @@ const tripGallery = [
     images: [
       '/pics/trips/thailand2019/thailand2019-1.jpeg',
       '/pics/trips/thailand2019/thailand2019-2.jpeg',
-      '/pics/trips/thailand2019/thailand2019-3.jpeg',
-      '/pics/trips/thailand2019/thailand2019-4.jpeg',
       '/pics/trips/thailand2019/thailand2019-5.jpeg',
-      '/pics/trips/thailand2019/thailand2019-6.jpeg',
       '/pics/trips/thailand2019/thailand2019-7.jpeg',
     ]
   },
