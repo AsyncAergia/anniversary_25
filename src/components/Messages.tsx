@@ -4,31 +4,61 @@ import { useState } from "react";
 const sandeshList = [
   {
     id: 1,
-    author: "Beta & Bahu",
-    message: "Maa baap ki anmol smriti humare liye kisi mandir se kam nahi. Apko is pacheesvi saalgirah par dher saari shubhkamnaye. Pyar aur ashirwad humesha bana rahe.",
+    author: "Beta & Beti",
+    message: `Mummy & Papa, aap dono ka combo honestly iconic hai — thodi nok-jhok, thodi masti, aur full-on teamwork.
+
+Har photo mein ek alag story hai, aur har memory mein aap dono ka vibe alag hi level ka hai ♦
+
+Bas aise hi haste raho, mazaak karte raho, aur life ko full enjoy karte raho — together, as always ♥`,
     rotation: -3,
     pattern: "radial-gradient(circle at 20% 80%, rgba(197,160,89,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(179,106,94,0.06) 0%, transparent 50%)",
     accent: "#C5A059",
   },
   {
     id: 2,
-    author: "Beti & Damaad",
-    message: "Jeevan ka sabse sundar safar aapne milkar tay kiya hai. In yadon ko sahaj kar rakhna hi humara farz hai. Pyaari Maa aur Papa ko badhai.",
-    rotation: 2,
+    author: "Abha & Piyush",
+    message: `25 saal ka safar hai, lekin lagta hai abhi kal ki si baat ho...
+Kyunki mohabbat ho toh har lamha nayi shuruaat ho...
+
+Filmo jaisi hai aapki jodi — har scene mein kabhi pyar toh kabhi takrar...
+Ramanand Bhaiya and Kanchan Bhabhi — aap ho hum sabke liye superstar!
+
+— 25 years down and forever to go —`,
+    rotation: 2.5,
     pattern: "radial-gradient(circle at 70% 70%, rgba(179,106,94,0.08) 0%, transparent 50%), radial-gradient(circle at 30% 30%, rgba(197,160,89,0.06) 0%, transparent 50%)",
     accent: "#B36A5E",
   },
   {
     id: 3,
-    author: "Apne Aur Parivar",
-    message: "Khushi ke is paavan parv par sampoorna parivaar ki sadbhavnayein. Aapka marg humesha prakashmay rahe.",
-    rotation: -1.5,
+    author: "Shradha & Puneet",
+    message: `Pachees saal ka safar hai... par aaj bhi lagta hai jaise kahani abhi shuru hui ho.
+
+Aap dono ka saath hamesha itna halka aur khushgawar lagta hai, jaise har din bas ek dusre ke saath rehna hi kaafi ho.
+
+Aapke sath har mulaqat mein wahi apnapan, jaise waqt kabhi beeta hi na ho...
+
+Aap dono ki jodi sach mein khoobsurat hai — bilkul simple, bilkul asli, bilkul dil se!
+
+— 25 years down... aur aage ka har saal aur bhi pyaara ho —`,
+    rotation: -2,
     pattern: "radial-gradient(circle at 50% 50%, rgba(197,160,89,0.06) 0%, transparent 60%), linear-gradient(135deg, rgba(179,106,94,0.04) 0%, transparent 50%)",
     accent: "#C5A059",
+  },
+  {
+    id: 4,
+    author: "Nitisha",
+    message: `Here's to my chotha mama — the polished, disciplined, mannered version...
+
+Bachon ka fav mama! Love the chemistry aap aur Mami 25 saalon se share karte aa rahe ho — isharon isharon mein baatein karna, muskurana...
+
+Next note with some more added lines in ur 50th, Mama! ♥`,
+    rotation: 1.5,
+    pattern: "radial-gradient(circle at 30% 70%, rgba(179,106,94,0.07) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(197,160,89,0.05) 0%, transparent 50%)",
+    accent: "#B36A5E",
   }
 ];
 
-// SVG decorative paisley/floral corner motif (inline, no external dependency)
+// SVG decorative corner motif
 const FloralCorner = ({ className, color }: { className?: string; color: string }) => (
   <svg className={className} width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M5 55C5 55 10 35 25 25C40 15 55 5 55 5" stroke={color} strokeWidth="0.5" opacity="0.4"/>
@@ -61,16 +91,16 @@ export default function Messages() {
           <h2 className="text-5xl md:text-7xl font-serif text-textMain">Sandesh</h2>
         </div>
 
-        {/* Scattered Envelope Cards with Patterns */}
-        <div className="flex flex-wrap justify-center place-items-center gap-10 md:gap-14 relative min-h-[400px]">
-          {sandeshList.map((item) => (
+        {/* Scattered Envelope Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-12 place-items-center relative min-h-[400px]">
+          {sandeshList.map((item, idx) => (
             <motion.div
               layoutId={`envelope-${item.id}`}
               key={item.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ layout: { duration: 0.25, ease: "easeOut" }, duration: 0.8, ease: "easeOut" }}
+              transition={{ layout: { duration: 0.25, ease: "easeOut" }, duration: 0.8, ease: "easeOut", delay: idx * 0.1 }}
               className="cursor-pointer group relative"
               onClick={() => setSelectedId(item.id)}
             >
@@ -122,7 +152,7 @@ export default function Messages() {
             <motion.div
               layoutId={`envelope-${selectedItem.id}`}
               transition={{ layout: { duration: 0.25, ease: "easeOut" } }}
-              className="w-full max-w-2xl p-10 md:p-16 shadow-2xl relative z-10 flex flex-col items-center text-center border overflow-hidden"
+              className="w-full max-w-2xl max-h-[85vh] overflow-y-auto p-10 md:p-16 shadow-2xl relative z-10 flex flex-col items-center text-center border"
               style={{
                 borderColor: `${selectedItem.accent}30`,
                 backgroundImage: selectedItem.pattern,
@@ -146,7 +176,7 @@ export default function Messages() {
 
               <span className="text-8xl font-serif leading-none absolute top-8 left-10 select-none pointer-events-none" style={{ color: `${selectedItem.accent}50` }}>"</span>
 
-              <p className="text-textMain/85 italic leading-relaxed font-serif text-xl md:text-2xl mb-10 relative z-10 mt-8 px-4">
+              <p className="text-textMain/85 italic leading-relaxed font-serif text-lg md:text-xl mb-10 relative z-10 mt-8 px-4 whitespace-pre-line">
                 {selectedItem.message}
               </p>
 

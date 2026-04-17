@@ -31,9 +31,9 @@ export default function Hero() {
         
         {/* Cropped couple portrait */}
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, x: -50, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           className="w-64 md:w-80 lg:w-96 shrink-0"
         >
           <div className="relative p-3 pb-14 bg-white/10 backdrop-blur-sm border border-white/10 shadow-2xl -rotate-2">
@@ -50,9 +50,9 @@ export default function Hero() {
 
         {/* Typography block */}
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
           className="flex flex-col items-center md:items-start text-center md:text-left"
         >
           <div className="h-px w-16 bg-[#C5A059]/60 mb-8"></div>

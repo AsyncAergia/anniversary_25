@@ -55,9 +55,12 @@ export default function Timeline() {
                 className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center relative w-full`}
               >
 
-                {/* Center Node */}
+                {/* Center Node — solid white backing ensures spine terminates at the node, not through it */}
                 <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-20">
-                  <div className="w-3 h-3 rounded-full bg-accentSecondary ring-4 ring-bgPrimary shadow-sm"></div>
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-7 h-7 rounded-full bg-bgPrimary"></div>
+                    <div className="relative w-3.5 h-3.5 rounded-full bg-accentSecondary shadow-md"></div>
+                  </div>
                 </div>
 
                 {/* Text Block */}
@@ -88,8 +91,7 @@ export default function Timeline() {
                       <div className="relative w-full aspect-[4/5]">
                         {item.images.slice(0, Math.min(3, item.images.length)).map((img, i) => {
                           // On hover: cards spread apart and straighten slightly
-                          const hoverOffset = isEven ? i * 28 : -(i * 28);
-                          const hoverTop = i * 8;
+
                           return (
                             <div
                               key={i}
