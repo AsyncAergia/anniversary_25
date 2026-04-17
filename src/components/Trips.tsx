@@ -8,7 +8,7 @@ const tripGallery = [
     id: 'thai-1',
     title: 'Thailand',
     subtitle: 'Nayi Dishayein',
-    displayImg: '/pics/trips/thailand2019/thailand2019-2.jpeg',
+    displayImg: '/pics/trips/thailand2019/thailand2019-5.jpeg',
     images: [
       '/pics/trips/thailand2019/thailand2019-1.jpeg',
       '/pics/trips/thailand2019/thailand2019-2.jpeg',
@@ -20,7 +20,7 @@ const tripGallery = [
     id: 'lon-1',
     title: 'Lonavla',
     subtitle: 'Pal Do Pal Ka Saath',
-    displayImg: '/pics/trips/lonavla2024/lonavala2024-family-1.jpeg',
+    displayImg: '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-1.jpeg',
     images: [
       '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-1.jpeg',
       '/pics/trips/lonavla2024/lonavala2024-bride-and-groom-2.jpeg',

@@ -7,9 +7,9 @@ const sandeshList = [
     author: "Beta & Beti",
     message: `Mummy & Papa, aap dono ka combo honestly iconic hai — thodi nok-jhok, thodi masti, aur full-on teamwork.
 
-Har photo mein ek alag story hai, aur har memory mein aap dono ka vibe alag hi level ka hai ♦
+Har photo mein ek alag story hai, aur har memory mein aap dono ka vibe alag hi level ka hai
 
-Bas aise hi haste raho, mazaak karte raho, aur life ko full enjoy karte raho — together, as always ♥`,
+Bas aise hi haste raho, mazaak karte raho, aur life ko full enjoy karte raho — together, as always`,
     rotation: -3,
     pattern: "radial-gradient(circle at 20% 80%, rgba(197,160,89,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(179,106,94,0.06) 0%, transparent 50%)",
     accent: "#C5A059",
@@ -51,7 +51,7 @@ Aap dono ki jodi sach mein khoobsurat hai — bilkul simple, bilkul asli, bilkul
 
 Bachon ka fav mama! Love the chemistry aap aur Mami 25 saalon se share karte aa rahe ho — isharon isharon mein baatein karna, muskurana...
 
-Next note with some more added lines in ur 50th, Mama! ♥`,
+Next note with some more added lines in ur 50th!!`,
     rotation: 1.5,
     pattern: "radial-gradient(circle at 30% 70%, rgba(179,106,94,0.07) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(197,160,89,0.05) 0%, transparent 50%)",
     accent: "#B36A5E",
@@ -61,12 +61,12 @@ Next note with some more added lines in ur 50th, Mama! ♥`,
 // SVG decorative corner motif
 const FloralCorner = ({ className, color }: { className?: string; color: string }) => (
   <svg className={className} width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M5 55C5 55 10 35 25 25C40 15 55 5 55 5" stroke={color} strokeWidth="0.5" opacity="0.4"/>
-    <path d="M5 45C5 45 15 30 25 25C35 20 50 10 50 10" stroke={color} strokeWidth="0.5" opacity="0.3"/>
-    <circle cx="25" cy="25" r="3" fill={color} opacity="0.15"/>
-    <circle cx="15" cy="35" r="1.5" fill={color} opacity="0.2"/>
-    <circle cx="35" cy="15" r="1.5" fill={color} opacity="0.2"/>
-    <path d="M20 30C20 30 22 26 25 25C28 24 30 20 30 20" stroke={color} strokeWidth="0.5" opacity="0.3"/>
+    <path d="M5 55C5 55 10 35 25 25C40 15 55 5 55 5" stroke={color} strokeWidth="0.5" opacity="0.4" />
+    <path d="M5 45C5 45 15 30 25 25C35 20 50 10 50 10" stroke={color} strokeWidth="0.5" opacity="0.3" />
+    <circle cx="25" cy="25" r="3" fill={color} opacity="0.15" />
+    <circle cx="15" cy="35" r="1.5" fill={color} opacity="0.2" />
+    <circle cx="35" cy="15" r="1.5" fill={color} opacity="0.2" />
+    <path d="M20 30C20 30 22 26 25 25C28 24 30 20 30 20" stroke={color} strokeWidth="0.5" opacity="0.3" />
   </svg>
 );
 
@@ -106,7 +106,7 @@ export default function Messages() {
             >
               <motion.div
                 className="w-72 md:w-80 h-48 md:h-52 relative overflow-hidden border shadow-lg hover:shadow-2xl transition-shadow duration-500"
-                style={{ 
+                style={{
                   borderColor: `${item.accent}30`,
                   backgroundImage: item.pattern,
                   backgroundColor: "#FDFBF7",
@@ -116,7 +116,7 @@ export default function Messages() {
               >
                 {/* Gold foil border inset */}
                 <div className="absolute inset-[6px] border border-dashed pointer-events-none" style={{ borderColor: `${item.accent}20` }}></div>
-                
+
                 {/* Decorative corners */}
                 <FloralCorner className="absolute top-1 left-1" color={item.accent} />
                 <FloralCorner className="absolute bottom-1 right-1 rotate-180" color={item.accent} />

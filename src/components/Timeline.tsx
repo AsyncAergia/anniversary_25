@@ -8,7 +8,7 @@ const milestones = [
   { id: 'haldi', title: 'Haldi', subtitle: 'Rang Aur Umang', year: '2001', images: ['/pics/haldi/haldi-bride.jpeg', '/pics/haldi/haldi-groom.jpeg'] },
   { id: 'sangeet', title: 'Sangeet', subtitle: 'Suro Ki Dhara', year: '2001', images: ['/pics/sangeet/sangeet-bride-and-groom.jpeg', '/pics/sangeet/sangeet-bride.jpeg', '/pics/sangeet/sangeet-groom.jpeg'] },
   { id: 'vivah', title: 'Vivah', subtitle: 'Saat Phero Ka Bandhan', year: '2001', images: ['/pics/marriage/marriage-2.jpeg', '/pics/marriage/marriage-1.jpeg', '/pics/marriage/marriage-3.jpeg', '/pics/marriage/marriage-4.jpeg', '/pics/marriage/marriage-5.jpeg', '/pics/marriage/marriage-6.jpeg'] },
-  { id: 'madhumas', title: 'Madhumas', subtitle: 'Pyar Ka Safar', year: '2001', images: ['/pics/honeymoon/marriage-night-3.jpeg', '/pics/honeymoon/honeymoon-1.jpeg', '/pics/honeymoon/honeymoon-2.jpeg', '/pics/honeymoon/honeymoon-3.jpeg', '/pics/honeymoon/honeymoon-4.jpeg', '/pics/honeymoon/marriage-night-1.jpeg', '/pics/honeymoon/marriage-night-2.jpeg'] },
+  { id: 'madhumas', title: 'Madhumas', subtitle: 'Pyar Ka Safar', year: '2001', images: ['/pics/honeymoon/marriage-night-3.jpeg', '/pics/honeymoon/honeymoon-7.jpeg', '/pics/honeymoon/honeymoon-5.jpeg', '/pics/honeymoon/marriage-night-2.jpeg', '/pics/honeymoon/honeymoon-1.jpeg', '/pics/honeymoon/honeymoon-2.jpeg', '/pics/honeymoon/honeymoon-3.jpeg', '/pics/honeymoon/honeymoon-4.jpeg', '/pics/honeymoon/honeymoon-6.jpeg',] },
   { id: 'anniversary2019', title: 'Khas Saalgirah', subtitle: 'Waqt Ki Yaadein', year: '2019', images: ['/pics/anniversary/anniversary2019-1.jpeg.jpeg', '/pics/anniversary/anniversary2019-2.jpeg', '/pics/anniversary/anniversary2019-3.jpeg'] },
   { id: '25th_anniversary', title: 'Pachisvi Saalgirah', subtitle: 'Aaj Se Nayi Shuruaat', year: '2026', images: [] }
 ];
@@ -55,12 +55,12 @@ export default function Timeline() {
                 className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center relative w-full`}
               >
 
-                {/* Center Node — solid white backing ensures spine terminates at the node, not through it */}
+                {/* Center Node — hollow dark circle with solid bg fill to mask spine */}
                 <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-20">
-                  <div className="relative flex items-center justify-center">
-                    <div className="absolute w-7 h-7 rounded-full bg-bgPrimary"></div>
-                    <div className="relative w-3.5 h-3.5 rounded-full bg-accentSecondary shadow-md"></div>
-                  </div>
+                  <div
+                    className="w-4 h-4 rounded-full border-3 border-textMain/70"
+                    style={{ backgroundColor: "#F5F0EB" }}
+                  ></div>
                 </div>
 
                 {/* Text Block */}
